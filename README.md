@@ -1,17 +1,17 @@
 # Data Quality Monitor
 
-Un script en Python para escanear un dataset en busca de problemas de calidad y generar un reporte automático con métricas y gráficos.
+A Python-based utility designed to scan datasets for quality issues and automatically generate comprehensive reports featuring key metrics and visual analytics.
 
-## qué hace
+## Key Features
 
-* detecta valores nulos por columna y calcula el porcentaje
-* encuentra filas duplicadas por id de cliente
-* identifica outliers en columnas numéricas con el método IQR
-* valida formatos de fecha, email y consistencia en variables categóricas
-* puntúa la calidad del dataset en 5 dimensiones (0–100)
-* saca 4 gráficos y exporta un excel con cada problema aislado en su pestaña
+* Null Detection: Identifies missing values per column and calculates their total percentage.
+* Duplicate Tracking: Detects redundant rows based on unique identifiers (e.g., customer_id).
+* Outlier Identification: Pinpoints statistical anomalies in numerical columns using the IQR (Interquartile Range) method.
+* Validation Suite: Verifies date formats, email structures, and categorical consistency.
+* Quality Scoring: Evaluates the dataset across 5 quality dimensions on a scale of 0–100.
+* Automated Reporting: Generates 4 analytical charts and exports an Excel file with each identified issue isolated in its own dedicated tab.
 
-## estructura
+## Project Structure
 
 ```
 data-quality-monitor/
@@ -21,23 +21,22 @@ data-quality-monitor/
 └── requirements.txt
 ```
 
-## cómo ejecutarlo
+## Installation & Usage
 
 ```bash
 pip install -r requirements.txt
 python run.py
 ```
+Note: If data/customers_raw.csv is not found, the script will automatically generate a sample dataset for testing.
 
-si no existe `data/customers_raw.csv` se genera automáticamente al ejecutar.
+## Calculated Metrics
 
-## métricas que calcula
+* Completeness: Percentage of non-null values relative to the total record count.
+* Uniqueness: Percentage of rows without duplicates based on customer_id.
+* Validity: Statistical outlier detection for MRR (using the IQR 3σ method).
+* Date Integrity: Identification of rows with formats differing from YYYY-MM-DD or containing future dates.
+* Email Format: Validation of email strings using regular expressions (regex).
 
-* completitud: % de valores no nulos sobre el total
-* unicidad: % de filas sin duplicado por customer_id
-* validez: detección de outliers estadísticos en mrr (método iqr 3σ)
-* formato fecha: filas con formato distinto a yyyy-mm-dd o fechas futuras
-* formato email: filas que no pasan validación por expresión regular
+## Tech Stack
 
-## stack
-
-python · pandas · numpy · matplotlib · openpyxl
+Python · Pandas · Numpy · Matplotlib · Openpyxl
